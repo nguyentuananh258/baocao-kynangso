@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Thực Hành Kỹ Năng Số | Nguyễn Tuấn Anh</title>
+    <style>
+        :root {
+            --primary: #1e3a8a; 
+            --secondary: #3b82f6;
+            --bg: #f3f4f6;
+            --text: #1f2937;
+            --border: #d1d5db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & GIỚI THIỆU --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .hero img.avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+        .hero h1 { margin: 0; font-size: 2.3rem; text-transform: uppercase; letter-spacing: 1px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; margin: 8px 0 15px 0; }
+        .goals {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.15);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-style: italic;
+            border-left: 5px solid white;
+            text-align: left;
+        }
+
+        /* --- CONTAINER & ACCORDION --- */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        .accordion {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        .accordion-item {
+            border-bottom: 1px solid var(--border);
+        }
+        .accordion-item:last-child { border-bottom: none; }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            padding: 22px 30px;
+            background: white;
+            border: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .accordion-header:hover { background: #f9fafb; }
+        .accordion-header.active { 
+            background: #eff6ff; 
+            border-left: 5px solid var(--secondary); 
+            color: var(--secondary);
+        }
+        
+        .icon { transition: transform 0.4s ease; font-size: 1.1rem; }
+        .accordion-header.active .icon { transform: rotate(180deg); }
+
+        /* --- NỘI DUNG CHI TIẾT --- */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+            background: #fff;
+        }
+        
+        .content-inner {
+            padding: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .step-block {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .step-block:last-child { border-bottom: none; }
+        .step-title { font-weight: bold; color: #111827; margin-bottom: 5px; font-size: 1.1rem; }
+        .step-desc { color: #4b5563; margin-bottom: 12px; }
+        
+        /* Khung chứa hình ảnh minh chứng thực tế */
+        .img-wrapper {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 8px;
+            border-radius: 6px;
+            display: inline-block;
+            max-width: 100%;
+            margin-top: 5px;
+        }
+        img.evidence-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+        }
+        .img-tag {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 5px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Bảng biểu học thuật */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            font-size: 0.95rem;
+        }
+        table th, table td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        table tr:nth-child(even) { background-color: #f9fafb; }
+
+        /* Khối danh sách nội dung */
+        .report-list {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        .report-list li {
+            margin-bottom: 6px;
+        }
+
+        /* --- PHẦN TỔNG KẾT --- */
+        .final-section {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+            border-top: 6px solid var(--primary);
+        }
+        .final-section h2 { color: var(--primary); margin-top: 0; font-size: 1.6rem; text-transform: uppercase; }
+
+    </style>
+</head>
+<body>
+
+    <!-- PHẦN ĐẦU TRANG & GIỚI THIỆU -->
+    <div class="hero">
+        <img src="avatar.png" alt="Nguyễn Tuấn Anh" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Nguyen+Tuan+Anh&background=0D8ABC&color=fff&size=150'">
+        <h1>Nguyễn Tuấn Anh</h1>
+        <p>MSSV: 25023086 | Môn học: Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo</p>
+        <div class="goals">
+            <strong>Mục tiêu học tập cá nhân:</strong><br>
+            "Mục tiêu của tôi khi tham gia môn học này không chỉ là nắm vững các khái niệm nền tảng về thế giới số, mà còn là hiểu sâu về cách Trí tuệ nhân tạo (AI) đang vận hành và định hình tương lai. Tôi mong muốn rèn luyện tư duy logic, kỹ năng sử dụng công cụ AI để giải quyết các vấn đề thực tiễn, và xây dựng khả năng thích ứng nhanh nhạy."
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <h2 class="section-title">Hồ Sơ Minh Chứng Thực Hành (6 Bài)</h2>
+
+        <div class="accordion">
+            
+            <!-- ================= BÀI 1 ================= -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Bài 1: Kỹ năng quản lý tệp tin và thư mục trên Windows
+                    <span class="icon">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p><strong>Sinh viên thực hiện:</strong> Nguyễn Tuấn Anh - 25023086</p>
+                        
+                        <div class="step-block">
+                            <div class="step-title">Bước 1: Mở File Explorer</div>
+                            <div class="step-desc">Thao tác: Nhấn tổ hợp phím Windows + E hoặc nhấn vào biểu tượng thư mục màu vàng trên thanh Taskbar.</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img1.png" alt="Minh chứng Bước 1" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 1</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 2: Truy cập ổ đĩa/thư mục</div>
+                            <div class="step-desc">Thao tác: Tại khung bên trái, chọn This PC, sau đó truy cập vào ổ đĩa D: (hoặc Documents).</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img2.png" alt="Minh chứng Bước 2" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 2</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 3: Tạo thư mục mới</div>
+                            <div class="step-desc">Thao tác: Chuột phải vào khoảng trống -> New -> Folder. Đặt tên là ThucHanh_NguyenTuanAnh.</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img3.png" alt="Minh chứng Bước 3" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 3</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 4: Vào thư mục vừa tạo</div>
+                            <div class="step-desc">Thao tác: Nhấp đúp chuột vào thư mục ThucHanh_NguyenTuanAnh.</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img4.png" alt="Minh chứng Bước 4" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 4</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 5: Tạo tệp tin văn bản</div>
+                            <div class="step-desc">Thao tác: Chuột phải -> New -> Text Document. Đặt tên là GhiChu.txt.</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img5.png" alt="Minh chứng Bước 5" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 5</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 6: Đổi tên tệp tin</div>
+                            <div class="step-desc">Thao tác: Chuột phải vào GhiChu.txt -> Rename. Đổi tên thành GhiChuQuanTrong.txt.</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img6.png" alt="Minh chứng Bước 6" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 6</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 7: Tạo thư mục con</div>
+                            <div class="step-desc">Thao tác: Trong thư mục hiện tại, chuột phải -> New -> Folder. Đặt tên là TaiLieu.</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img7.png" alt="Minh chứng Bước 7" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 7</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 8: Sao chép tệp tin (Copy & Paste)</div>
+                            <div class="step-desc">Thao tác: Chuột phải vào GhiChuQuanTrong.txt -> chọn Copy (hoặc Ctrl + C). Nhấp đúp vào thư mục TaiLieu, chuột phải -> chọn Paste (hoặc Ctrl + V).</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img8.png" alt="Minh chứng Bước 8" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 8</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 9: Di chuyển tệp tin (Cut & Paste)</div>
+                            <div class="step-desc">Thao tác: Quay lại thư mục ThucHanh_NguyenTuanAnh. Tạo tệp mới tên DiChuyen.txt. Chuột phải vào DiChuyen.txt -> chọn Cut (hoặc Ctrl + X). Vào thư mục TaiLieu -> chuột phải -> chọn Paste (hoặc Ctrl + V).</div>
+                            <div class="img-wrapper">
+                                <img src="bai1-img9.png" alt="Minh chứng Bước 9" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Bước 9</div>
+                            </div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 10: Xóa tệp tin</div>
+                            <div class="step-desc">Thao tác: Trong thư mục TaiLieu, chuột phải vào tệp GhiChuQuanTrong.txt -> chọn Delete.</div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 11: Xóa vĩnh viễn</div>
+                            <div class="step-desc">Thao tác: Chọn tệp DiChuyen.txt, nhấn giữ phím Shift và nhấn phím Delete. Chọn Yes khi cảnh báo hiện ra.</div>
+                        </div>
+
+                        <div class="step-block">
+                            <div class="step-title">Bước 12: Khôi phục từ Thùng rác</div>
+                            <div class="step-desc">Thao tác: Mở Recycle Bin trên màn hình nền, tìm tệp GhiChuQuanTrong.txt, chuột phải và chọn Restore.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= BÀI 2 ================= -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Bài 2: Thu thập và Đánh giá Tài liệu Học thuật
+                    <span class="icon">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p><strong>Nội dung báo cáo dữ liệu:</strong> Đánh giá, phân loại và phân tích phương pháp nghiên cứu, xếp hạng độ tin cậy của tài liệu khoa học ngành năng lượng.</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Tên tài liệu</th>
+                                    <th>Loại nguồn</th>
+                                    <th>Tác giả & CQXB</th>
+                                    <th>Phương pháp nghiên cứu</th>
+                                    <th>Trích dẫn & Cập nhật</th>
+                                    <th>Đánh giá & Xếp hạng độ tin cậy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Deep learning for solar power forecasting</td>
+                                    <td>Bài báo khoa học</td>
+                                    <td>Mashud Ahmed et al. (NXB Elsevier)</td>
+                                    <td>Thực nghiệm: So sánh các mô hình RNN, LSTM trên bộ dữ liệu bức xạ mặt trời.</td>
+                                    <td>Trích dẫn: 150. Năm: 2022.</td>
+                                    <td>Nguồn học thuật chuẩn, phản biện nghiêm túc.</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Machine learning application in wind energy</td>
+                                    <td>Bài báo khoa học</td>
+                                    <td>J. Wang (Tạp chí Applied Energy)</td>
+                                    <td>Phân tích định lượng: Sử dụng thuật toán SVM để dự báo tốc độ gió.</td>
+                                    <td>Trích dẫn: >200. Năm: 2021.</td>
+                                    <td>Tạp chí hàng đầu trong ngành năng lượng.</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>AI in Smart Grids: A review</td>
+                                    <td>Bài báo khoa học</td>
+                                    <td>IEEE Access</td>
+                                    <td>Tổng quan (Review): Tổng hợp các nghiên cứu về lưới điện thông minh.</td>
+                                    <td>Trích dẫn: >300. Năm: 2020.</td>
+                                    <td>Độ bao phủ thông tin rộng, uy tín cao.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="img-wrapper">
+                            <img src="bai2-img1.png" alt="Bảng tài liệu đầy đủ" class="evidence-img">
+                            <div class="img-tag">Hình ảnh minh chứng thực tế: Toàn bộ danh mục 10 tài liệu từ tệp hệ thống</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= BÀI 3 ================= -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Bài 3: Kỹ thuật Kỹ sư Câu lệnh (Prompt Engineering)
+                    <span class="icon">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p><strong>Bảng dữ liệu thực nghiệm phân cấp Prompt:</strong></p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cấp độ Prompt</th>
+                                    <th>Cấu trúc câu lệnh thực tế</th>
+                                    <th>Kỹ thuật Prompt áp dụng</th>
+                                    <th>Kết quả đầu ra của AI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>🟢 PROMPT CƠ BẢN</td>
+                                    <td>"""tóm tắt tuần hoàn nước"""</td>
+                                    <td>Zero-shot Prompting: Hỏi trực tiếp khái niệm, không có chỉ dẫn về định dạng, bối cảnh hay vai trò.</td>
+                                    <td>AI trả về kết quả ở dạng chuẩn mực, trung lập, giống như một bài viết trên Wikipedia hoặc sách giáo khoa. Đầy đủ nhưng chưa có tính cá nhân hóa.</td>
+                                </tr>
+                                <tr>
+                                    <td>🟡 PROMPT CẢI TIẾN</td>
+                                    <td>"""tóm tắt các bước cơ bản và trình bày dưới dạng gạch đầu dòng ngắn gọn""" hoặc """giải thích cho tôi về hiện tượng khúc xạ ánh sáng, cho ví dụ làm tôi dễ hiểu hơn"""</td>
+                                    <td>Formatting & Context Prompting: Ép AI xuất dữ liệu theo định dạng mong muốn (gạch đầu dòng ngắn). Giới hạn nội dung và yêu cầu thêm công cụ truyền tải (phải có ví dụ dễ hiểu).</td>
+                                    <td>AI lập tức cô đọng văn bản, loại bỏ từ ngữ rườm rà. Trong bài khúc xạ, AI tự động thêm ví dụ "ống hút gãy", "đáy hồ bơi" để đơn giản hóa kiến thức.</td>
+                                </tr>
+                                <tr>
+                                    <td>🔴 PROMPT NÂNG CAO</td>
+                                    <td>"""đóng vai một nhà vật lý học hãy giải thích cho tôi (một người không biết gì về vật lý)...""" hoặc """tạo cho tôi bộ câu hỏi ôn tập triết học mác lê-nin và hãy làm đáp án hướng dẫn giải chi tiết"""</td>
+                                    <td>Role-play (Persona) & Multi-task Prompting: Bắt AI đóng vai chuyên gia cụ thể. Định hình đối tượng tiếp nhận. Yêu cầu tạo ra một hệ thống dữ liệu phức tạp gồm nhiều nhiệm vụ.</td>
+                                    <td>AI thay đổi hoàn toàn tông giọng (Tone of voice). Sản phẩm tạo ra là một "gói giải pháp" (Tài liệu ôn thi có chiến lược, bài giảng vật lý có tính giải trí và ẩn dụ sâu sắc).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="step-block" style="border:none; margin-top:20px;">
+                            <div class="step-title">Giao diện kết quả thực nghiệm tương ứng:</div>
+                            <div class="img-wrapper">
+                                <img src="bai3-img1.png" alt="Minh chứng Prompt 1" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Kết quả xuất Prompt 1</div>
+                            </div>
+                            <div class="img-wrapper" style="margin-top:10px;">
+                                <img src="bai3-img2.png" alt="Minh chứng Prompt 2" class="evidence-img">
+                                <div class="img-tag">Hình ảnh minh chứng thực tế: Kết quả xuất Prompt 2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= BÀI 4 ================= -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Bài 4: Ứng dụng Công cụ Hợp tác Trực tuyến
+                    <span class="icon">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p><strong>BÁO CÁO CÁ NHÂN VỀ VIỆC SỬ DỤNG CÔNG CỤ HỢP TÁC TRỰC TUYẾN</strong></p>
+                        
+                        <p><strong>I. Giới thiệu:</strong> Ba công cụ lựa chọn sử dụng gồm: Google Meet (giao tiếp nhóm), Google Docs (soạn thảo tài liệu cộng tác), Google Drive (lưu trữ và chia sẻ tài liệu) nhằm nâng cao hiệu quả làm việc nhóm, tiết kiệm thời gian trao đổi.</p>
+                        
+                        <p><strong>II. Quá trình sử dụng các công cụ:</strong></p>
+                        <ul class="report-list">
+                            <li><strong>Google Meet:</strong> Tổ chức các buổi họp trực tuyến, trao đổi kế hoạch, phân chia nhiệm vụ và thảo luận các vấn đề phát sinh.</li>
+                            <li><strong>Google Docs:</strong> Cho phép nhiều thành viên cùng làm việc trên một tài liệu trong thời gian thực, soạn thảo nội dung phân công, nhận xét.</li>
+                            <li><strong>Google Drive:</strong> Tạo thư mục lưu trữ tài liệu dự án, tải tệp lên và chia sẻ với thành viên an toàn.</li>
+                        </ul>
+
+                        <div class="img-wrapper">
+                            <img src="bai4-img1.png" alt="Minh chứng Google Workspace 1" class="evidence-img">
+                            <img src="bai4-img2.png" alt="Minh chứng Google Workspace 2" class="evidence-img" style="margin-top:10px;">
+                            <img src="bai4-img3.png" alt="Minh chứng Google Workspace 3" class="evidence-img" style="margin-top:10px;">
+                            <div class="img-tag">Hình ảnh minh chứng thực tế: Các phiên thảo luận nhóm và quản lý tệp trên hệ thống Cloud</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= BÀI 5 ================= -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Bài 5: Sáng tạo Nội dung với AI Sinh tạo
+                    <span class="icon">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p><strong>Phân tích vai trò của AI trong quá trình sáng tạo bài viết và Poster:</strong></p>
+                        <ul class="report-list">
+                            <li><strong>Phần AI làm tốt:</strong> Tạo nội dung nhanh chóng (viết bài, gợi ý ý tưởng trong vài giây), hỗ trợ thiết kế hình ảnh đẹp mắt không cần kỹ năng chuyên sâu, đa dạng hóa hướng tiếp cận.</li>
+                            <li><strong>Phần hạn chế:</strong> Thiếu tính sáng tạo sâu sắc (nội dung chung chung, thiếu cá tính riêng), dễ sai lệch thông tin nếu không được kiểm chứng, thiếu hiểu biết ngữ cảnh sâu sắc.</li>
+                            <li><strong>Sự thay đổi quy trình:</strong> Rút ngắn thời gian từ ý tưởng đến sản phẩm hoàn chỉnh, người dùng chuyển đổi vai trò từ “người tạo” sang “người định hướng và chỉnh sửa”.</li>
+                        </ul>
+                        
+                        <div class="img-wrapper">
+                            <img src="bai5-img1.png" alt="Sản phẩm Poster từ AI" class="evidence-img">
+                            <div class="img-tag">Hình ảnh minh chứng thực tế: Quá trình tương tác kết xuất văn bản và Poster truyền thông từ AI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= BÀI 6 ================= -->
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Bài 6: Sử dụng AI có Trách nhiệm trong Học thuật
+                    <span class="icon">▼</span>
+                </button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p><strong>Các vấn đề đạo đức cốt lõi trong nghiên cứu & học thuật số:</strong></p>
+                        <ul class="report-list">
+                            <li><strong>Bản quyền:</strong> Nội dung và hình ảnh do AI tạo ra có thể vô tình trùng lặp hoặc sao chép phong cách, tài sản trí tuệ của tác giả khác.</li>
+                            <li><strong>Tính trung thực:</strong> Người học cần minh bạch, khai báo rõ ràng mức độ và danh mục các công cụ AI hỗ trợ trong nghiên cứu.</li>
+                            <li><strong>Sự phụ thuộc:</strong> Lạm dụng công cụ sinh tạo làm suy giảm khả năng tư duy độc lập và năng lực phản biện tự nhiên của con người.</li>
+                        </ul>
+                        <p><strong>Kết luận bộ quy tắc:</strong> AI là một công cụ hỗ trợ đắc lực nếu dùng đúng cách, nhưng không thể thay thế hoàn toàn con người. Cần kết hợp AI với năng lực kiểm chứng độc lập.</p>
+                        
+                        <div class="img-wrapper">
+                            <img src="bai6-img1.png" alt="Minh chứng Infographic Đạo đức" class="evidence-img">
+                            <div class="img-tag">Hình ảnh minh chứng thực tế: Sản phẩm đồ họa/Infographic về Quy tắc Đạo đức AI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- KẾT THÚC ACCORDION -->
+
+        <!-- ================= TỔNG KẾT ================= -->
+        <div class="final-section">
+            <h2>Tổng Kết: Góc Phản Ngẫm (Self-Reflection)</h2>
+            <p><strong>Khép lại chuỗi các bài thực hành kỹ năng số:</strong></p>
+            <p>Hành trình hoàn thành 6 bài thực hành vừa qua đánh dấu sự chuyển đổi lớn trong tư duy tiếp cận công nghệ của tôi. Đi từ các bước quản lý dữ liệu tệp tin nền tảng trên hệ điều hành Windows, phối hợp nhóm trên không gian điện toán đám mây Google Workspace, cho đến việc trực tiếp ứng dụng công nghệ AI tạo sinh để tối ưu hóa quy trình học thuật, sáng tạo nội dung.</p>
+            <p>Bài học giá trị nhất đối với tôi không chỉ dừng lại ở kỹ năng sử dụng công cụ, mà là nhận thức sâu sắc về đạo đức học thuật. Quá trình làm việc trực tiếp giúp tôi khắc cốt ghi tâm một nguyên tắc vững chắc: <strong>Công nghệ sinh ra để nâng tầm tư duy, không phải để thay thế trí tuệ con người</strong>. Khóa học này không chỉ là hành trang công nghệ thực chiến, mà còn trang bị cho tôi tinh thần liêm chính và trách nhiệm để làm chủ công nghệ một cách thông minh, bền vững trong kỷ nguyên số.</p>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT ĐIỀU KHIỂN ACCORDION -->
+    <script>
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const currentActive = document.querySelector('.accordion-header.active');
+                if(currentActive && currentActive !== header) {
+                    currentActive.classList.remove('active');
+                    currentActive.nextElementSibling.style.maxHeight = null;
+                }
+
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                
+                setTimeout(() => {
+                    if (this.classList.contains('active')) {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    } else {
+                        content.style.maxHeight = null;
+                    }
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>
